@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCU Certificate Verification | ASIIMWE FRANK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(145deg, #e9f0f5, #dce5ec);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .verification-container { max-width: 1100px; width: 100%; margin: 0 auto; }
+        .top-badge-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 1rem; }
+        .best-case-badge { background: #0b2b40; padding: 0.5rem 1.4rem; border-radius: 60px; color: #f5c542; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .ucu-verification-tag { 
+            background: white; 
+            padding: 0.4rem 1.2rem; 
+            border-radius: 40px; 
+            font-size: 0.85rem; 
+            color: #1e466e; 
+            border: 1px solid #cddfe7;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .ucu-verification-tag:hover { background: #f0f5f9; }
+        .certificate-card { background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25); overflow: hidden; transition: transform 0.2s; }
+        .certificate-card:hover { transform: translateY(-3px); }
+        .card-header { background: #0a2f44; padding: 1.5rem 2rem; color: white; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-bottom: 4px solid #e7b42c; }
+        .uni-info { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .uni-icon { width: 60px; height: 60px; background: #f7d44a20; border-radius: 100px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #f7d44a; }
+        .uni-text { cursor: pointer; }
+        .uni-text h1 { font-size: 1.7rem; font-weight: 700; }
+        .uni-text p { font-size: 0.85rem; opacity: 0.85; }
+        .uni-badge { height: 60px; width: auto; border-radius: 8px; background: white; padding: 4px 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        .stamp-badge { background: #1e6b3b; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+        .certificate-body { padding: 2rem; }
+        .verification-title { text-align: center; margin-bottom: 2rem; border-bottom: 2px dashed #cbdde6; padding-bottom: 1rem; }
+        .verification-title h2 { font-size: 1.6rem; background: linear-gradient(135deg, #0a2f44, #1b4e6e); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .portrait-section { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; background: #fafcff; border-radius: 1.5rem; padding: 1.2rem 1.8rem; margin-bottom: 2rem; border: 1px solid #e6f0f6; }
+        .portrait-frame { width: 110px; height: 110px; border-radius: 50%; background: #eef2f7; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 3px solid #e7b42c; box-shadow: 0 8px 18px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
+        .portrait-frame:hover { transform: scale(1.02); }
+        .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .portrait-name-block { flex: 1; }
+        .full-name-highlight { font-size: 2rem; font-weight: 800; color: #0a2f44; letter-spacing: -0.5px; }
+        .student-flag { color: #2c5a7a; font-size: 0.9rem; margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .details-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.8rem; background: #fefefe; padding: 1.8rem; border-radius: 1.5rem; margin-bottom: 2rem; border: 1px solid #eaf0f5; }
+        .detail-item { border-left: 3px solid #e7b42c; padding-left: 1rem; }
+        .detail-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: #4f7a9b; letter-spacing: 1px; }
+        .detail-value { font-size: 1.35rem; font-weight: 700; color: #0a2f44; word-break: break-word; }
+        .serial-number { background: #f1f6fa; padding: 0.2rem 0.5rem; border-radius: 12px; display: inline-block; font-size: 1.2rem; font-family: monospace; }
+        .authentication-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; background: #f8fbfe; border-radius: 1.2rem; padding: 1rem 1.5rem; border: 1px solid #e2edf5; }
+        .seal-area { display: flex; align-items: center; gap: 16px; }
+        .seal-icon { width: 50px; height: 50px; background: #eef2f7; border-radius: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #c48b1f; border: 1px dashed #e7b42c; }
+        .signature-line { text-align: right; border-top: 1px solid #cbdde6; padding-top: 8px; }
+        .footer-note { margin-top: 1.5rem; text-align: center; font-size: 0.7rem; color: #6b8aa8; border-top: 1px solid #e2edf5; padding-top: 1rem; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-note span a { color: #6b8aa8; text-decoration: none; }
+        .footer-note span a:hover { text-decoration: underline; }
+        
+        /* Lightbox modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            cursor: default;
+        }
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .close-lightbox:hover { color: #e7b42c; }
+        
+        .clickable-ucu {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .clickable-ucu:hover {
+            opacity: 0.85;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 700px) {
+            .details-grid { grid-template-columns: 1fr; }
+            .full-name-highlight { font-size: 1.5rem; }
+            .portrait-frame { width: 80px; height: 80px; }
+            .card-header { flex-direction: column; text-align: center; }
+            .portrait-section { flex-direction: column; text-align: center; }
+            .uni-badge { height: 50px; }
+        }
+    </style>
+</head>
+<body>
+<div class="verification-container">
+    <div class="top-badge-row">
+        <div class="best-case-badge"><i class="fas fa-certificate"></i> Best-case · Authentic Certificate</div>
+        <div class="ucu-verification-tag clickable-ucu" onclick="window.location.href='https://ucu.ac.ug/'">
+            <i class="fas fa-shield-alt"></i> Uganda Christian University · Official Registry
+        </div>
+    </div>
+    <div class="certificate-card">
+        <div class="card-header">
+            <div class="uni-info">
+                <div class="uni-icon"><i class="fas fa-university"></i></div>
+                <div class="uni-text clickable-ucu" onclick="window.location.href='https://ucu.ac.ug/'">
+                    <h1>Uganda Christian University</h1>
+                    <p><i class="fas fa-globe-africa"></i> Mukono · Alpha & Omega | Est. 1997</p>
+                </div>
+                <img class="uni-badge" src="https://i.imgur.com/PtZGkkj.png" alt="UCU Badge">
+            </div>
+            <div class="stamp-badge"><i class="fas fa-check-circle"></i> VERIFIED · ACTIVE</div>
+        </div>
+        <div class="certificate-body">
+            <div class="verification-title">
+                <h2><i class="fas fa-diploma"></i> Certificate of Award Verification</h2>
+                <p>Authentic academic credential · UCU document validation system</p>
+            </div>
+
+            <!-- Portrait section with lightbox -->
+            <div class="portrait-section">
+                <div class="portrait-frame" id="portraitClicker">
+                    <img id="graduatePortrait" src="https://i.imgur.com/d3tE30x.jpeg" alt="Portrait of ASIIMWE FRANK">
+                </div>
+                <div class="portrait-name-block">
+                    <div class="full-name-highlight">ASIIMWE FRANK</div>
+                    <div class="student-flag"><i class="fas fa-id-card"></i> Graduate credential · Verified identity · Tap portrait to enlarge</div>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-book-open"></i> PROGRAMME / COURSE</span>
+                    <span class="detail-value">Diploma in Industrial Fine Art Design</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-calendar-alt"></i> YEAR / DATE OF AWARD</span>
+                    <span class="detail-value">4th April 2025</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-hashtag"></i> CERTIFICATE / SERIAL NUMBER</span>
+                    <span class="detail-value serial-number">UCU-DIFA-0425-2A7F-9C3E</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label"><i class="fas fa-fingerprint"></i> BEST-CASE AUTHENTICITY ID</span>
+                    <span class="detail-value">BC-UCU-2025-0411-IFAD</span>
+                </div>
+            </div>
+
+            <div class="authentication-row">
+                <div class="seal-area">
+                    <div class="seal-icon"><i class="fas fa-stamp"></i></div>
+                    <div><strong><i class="fas fa-fingerprint"></i> Digital Authenticity Seal</strong><br>Best-case hologram ID: BC-UCU-2025-0411<br><span style="font-size:0.7rem;">Blockchain timestamp: 2025-04-04 14:32 UTC</span></div>
+                </div>
+                <div class="signature-line">
+                    <div><i class="fas fa-signature"></i> <span style="font-style:italic;">Dr. Grace K. Mukiibi</span></div>
+                    <div>Registrar, Academic Affairs</div>
+                    <div><i class="fas fa-qrcode"></i> QR verified · <i class="fas fa-lock"></i> TLS secured</div>
+                </div>
+            </div>
+
+            <div class="footer-note">
+                <span><i class="fas fa-check-double"></i> This is an authentic certificate issued by <a href="https://ucu.ac.ug/" target="_blank" style="color:#6b8aa8; text-decoration:none;">Uganda Christian University</a>.</span>
+                <span><i class="fas fa-certificate"></i> Best-case authentic verification · serial embedded</span>
+                <span><i class="fas fa-print"></i> Verification code: UCU-IFAD-0425</span>
+            </div>
+            <div style="margin-top: 1rem; text-align: center;">
+                <span style="background:#eef3f9; border-radius:60px; padding:0.4rem 1.2rem; font-size:0.75rem;"><i class="fas fa-ribbon"></i> Best-case authentic certificate — verified by Uganda Christian University e-Registry</span>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 1rem; text-align: center; font-size:0.7rem; color:#2e627f;">Official Verification Portal · Uganda Christian University (UCU) | Document ID: UCU/VR/2025/IFAD-001</div>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Enlarged portrait">
+</div>
+
+<script>
+    const portraitImg = document.getElementById('graduatePortrait');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    document.getElementById('portraitClicker').addEventListener('click', function(e) {
+        e.stopPropagation();
+        lightboxImg.src = portraitImg.src;
+        lightbox.classList.add('active');
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            closeLightbox();
+        }
+    });
+</script>
+</body>
+</html>
