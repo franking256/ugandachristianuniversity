@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UCU Certificate Verification | ASIIMWE FRANK</title>
+    <title>UCU Certificate Verification | ASIMWE FRANK</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -39,11 +39,27 @@
         .uni-text { cursor: pointer; }
         .uni-text h1 { font-size: 1.7rem; font-weight: 700; }
         .uni-text p { font-size: 0.85rem; opacity: 0.85; }
-        .uni-badge { height: 60px; width: auto; border-radius: 8px; background: white; padding: 4px 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        .uni-motto { font-size: 0.78rem; color: #f5c542; font-style: italic; margin-top: 2px; }
+        .uni-badge { 
+            height: 60px; 
+            width: auto; 
+            border-radius: 8px; 
+            background: white; 
+            padding: 4px 8px; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2); 
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .uni-badge:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
         .stamp-badge { background: #1e6b3b; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
         .certificate-body { padding: 2rem; }
         .verification-title { text-align: center; margin-bottom: 2rem; border-bottom: 2px dashed #cbdde6; padding-bottom: 1rem; }
         .verification-title h2 { font-size: 1.6rem; background: linear-gradient(135deg, #0a2f44, #1b4e6e); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .verification-title p { font-size: 0.85rem; color: #4f7a9b; margin-top: 4px; }
+        .school-tag { display: inline-block; background: #0a2f44; color: white; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 1rem; border-radius: 40px; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
         .portrait-section { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; background: #fafcff; border-radius: 1.5rem; padding: 1.2rem 1.8rem; margin-bottom: 2rem; border: 1px solid #e6f0f6; }
         .portrait-frame { width: 110px; height: 110px; border-radius: 50%; background: #eef2f7; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 3px solid #e7b42c; box-shadow: 0 8px 18px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
         .portrait-frame:hover { transform: scale(1.02); }
@@ -55,7 +71,15 @@
         .detail-item { border-left: 3px solid #e7b42c; padding-left: 1rem; }
         .detail-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: #4f7a9b; letter-spacing: 1px; }
         .detail-value { font-size: 1.35rem; font-weight: 700; color: #0a2f44; word-break: break-word; }
+        .detail-sub { font-size: 0.8rem; color: #4f7a9b; margin-top: 4px; font-weight: 500; }
         .serial-number { background: #f1f6fa; padding: 0.2rem 0.5rem; border-radius: 12px; display: inline-block; font-size: 1.2rem; font-family: monospace; }
+        .competencies-box { background: #fafcff; border-radius: 1.2rem; padding: 1.2rem 1.5rem; margin-bottom: 2rem; border: 1px solid #e2edf5; }
+        .competencies-box h3 { font-size: 0.8rem; text-transform: uppercase; color: #b8332a; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.8rem; text-align: center; }
+        .competency-category { margin-bottom: 1rem; }
+        .competency-category h4 { font-size: 0.78rem; text-transform: uppercase; color: #0a2f44; font-weight: 700; margin-bottom: 0.4rem; border-left: 3px solid #e7b42c; padding-left: 0.6rem; }
+        .competencies-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem 1.5rem; font-size: 0.8rem; color: #0a2f44; font-weight: 500; }
+        .competencies-grid div::before { content: "▸ "; color: #b8332a; font-weight: 700; }
+        .credits-line { text-align: center; font-size: 0.78rem; color: #2c5a7a; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid #dce7f0; font-weight: 600; }
         .authentication-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; background: #f8fbfe; border-radius: 1.2rem; padding: 1rem 1.5rem; border: 1px solid #e2edf5; }
         .seal-area { display: flex; align-items: center; gap: 16px; }
         .seal-icon { width: 50px; height: 50px; background: #eef2f7; border-radius: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #c48b1f; border: 1px dashed #e7b42c; }
@@ -109,6 +133,7 @@
         
         @media (max-width: 700px) {
             .details-grid { grid-template-columns: 1fr; }
+            .competencies-grid { grid-template-columns: 1fr; }
             .full-name-highlight { font-size: 1.5rem; }
             .portrait-frame { width: 80px; height: 80px; }
             .card-header { flex-direction: column; text-align: center; }
@@ -132,24 +157,26 @@
                 <div class="uni-text clickable-ucu" onclick="window.location.href='https://ucu.ac.ug/'">
                     <h1>Uganda Christian University</h1>
                     <p><i class="fas fa-globe-africa"></i> Mukono · Alpha & Omega | Est. 1997</p>
+                    <p class="uni-motto">A Centre of Excellence in the Heart of Africa</p>
                 </div>
-                <img class="uni-badge" src="https://i.imgur.com/PtZGkkj.png" alt="UCU Badge">
+                <img class="uni-badge" id="badgeClicker" src="https://i.imgur.com/PtZGkkj.png" alt="UCU Badge">
             </div>
             <div class="stamp-badge"><i class="fas fa-check-circle"></i> VERIFIED · ACTIVE</div>
         </div>
         <div class="certificate-body">
             <div class="verification-title">
-                <h2><i class="fas fa-diploma"></i> Certificate of Award Verification</h2>
-                <p>Authentic academic credential · UCU document validation system</p>
+                <div class="school-tag">SCHOOL OF INDUSTRIAL ART & DESIGN</div>
+                <h2><i class="fas fa-diploma"></i> Diploma Verification</h2>
+                <p>Faculty of Engineering, Design & Technology · Official UCU document validation</p>
             </div>
 
             <!-- Portrait section with lightbox -->
             <div class="portrait-section">
                 <div class="portrait-frame" id="portraitClicker">
-                    <img id="graduatePortrait" src="https://i.imgur.com/d3tE30x.jpeg" alt="Portrait of ASIIMWE FRANK">
+                    <img id="graduatePortrait" src="https://i.imgur.com/d3tE30x.jpeg" alt="Portrait of ASIMWE FRANK">
                 </div>
                 <div class="portrait-name-block">
-                    <div class="full-name-highlight">ASIIMWE FRANK</div>
+                    <div class="full-name-highlight">ASIMWE FRANK</div>
                     <div class="student-flag"><i class="fas fa-id-card"></i> Graduate credential · Verified identity · Tap portrait to enlarge</div>
                 </div>
             </div>
@@ -157,11 +184,12 @@
             <div class="details-grid">
                 <div class="detail-item">
                     <span class="detail-label"><i class="fas fa-book-open"></i> PROGRAMME / COURSE</span>
-                    <span class="detail-value">Diploma in Industrial Fine Art Design</span>
+                    <span class="detail-value">Diploma or certificate in Film and Video Production, Mass Communication, or Multimedia</span>
+                    <div class="detail-sub">Journalism and Communication programs</div>
                 </div>
                 <div class="detail-item">
-                    <span class="detail-label"><i class="fas fa-calendar-alt"></i> YEAR / DATE OF AWARD</span>
-                    <span class="detail-value">4th April 2025</span>
+                    <span class="detail-label"><i class="fas fa-calendar-alt"></i> DATE OF AWARD</span>
+                    <span class="detail-value">04 April 2025</span>
                 </div>
                 <div class="detail-item">
                     <span class="detail-label"><i class="fas fa-hashtag"></i> CERTIFICATE / SERIAL NUMBER</span>
@@ -173,25 +201,119 @@
                 </div>
             </div>
 
+            <div class="competencies-box">
+                <h3>With Competence In:</h3>
+
+                <div class="competency-category">
+                    <h4>Video and Film Production</h4>
+                    <div class="competencies-grid">
+                        <div>Camera operation, framing, shot types, and camera movement</div>
+                        <div>Lighting setups (indoor, outdoor, studio)</div>
+                        <div>Directing and producing basic films, documentaries, and TV shows</div>
+                        <div>Video editing (Premiere Pro, Final Cut, DaVinci Resolve)</div>
+                        <div>Basic motion graphics and visual effects</div>
+                        <div>Live event and multi-camera shooting</div>
+                    </div>
+                </div>
+
+                <div class="competency-category">
+                    <h4>Audio</h4>
+                    <div class="competencies-grid">
+                        <div>Recording sound and using microphones</div>
+                        <div>Audio editing and mixing</div>
+                        <div>Radio and podcast production</div>
+                    </div>
+                </div>
+
+                <div class="competency-category">
+                    <h4>Writing and Storytelling</h4>
+                    <div class="competencies-grid">
+                        <div>Scriptwriting for film, TV, radio, and ads</div>
+                        <div>News writing, feature writing, and reporting</div>
+                        <div>Storyboarding and story development</div>
+                        <div>Interviewing and research</div>
+                    </div>
+                </div>
+
+                <div class="competency-category">
+                    <h4>Photography and Design</h4>
+                    <div class="competencies-grid">
+                        <div>Photography (portrait, event, photojournalism)</div>
+                        <div>Photo editing in Photoshop or Lightroom</div>
+                        <div>Basic graphic design and layout (posters, social media graphics, newspaper pages)</div>
+                    </div>
+                </div>
+
+                <div class="competency-category">
+                    <h4>Media and Communication</h4>
+                    <div class="competencies-grid">
+                        <div>Journalism and media ethics, media law, and copyright</div>
+                        <div>Public relations and corporate communication</div>
+                        <div>Advertising and marketing communication</div>
+                        <div>Social media management and content creation</div>
+                        <div>Public speaking, presenting, and news anchoring</div>
+                    </div>
+                </div>
+
+                <div class="competency-category">
+                    <h4>Digital and Multimedia</h4>
+                    <div class="competencies-grid">
+                        <div>Web and digital content basics</div>
+                        <div>Animation basics (in multimedia programs)</div>
+                        <div>Content strategy and audience analysis</div>
+                    </div>
+                </div>
+
+                <div class="competency-category">
+                    <h4>Professional Skills</h4>
+                    <div class="competencies-grid">
+                        <div>Teamwork on productions</div>
+                        <div>Project and budget planning</div>
+                        <div>Meeting deadlines</div>
+                        <div>Building a portfolio or showreel</div>
+                    </div>
+                </div>
+
+                <div class="competency-category">
+                    <h4>Career Pathways / Jobs They Can Do</h4>
+                    <div class="competencies-grid">
+                        <div>Videographer, video editor, or camera operator</div>
+                        <div>Photographer</div>
+                        <div>Content creator or social media manager</div>
+                        <div>Journalist, reporter, or presenter</div>
+                        <div>Radio or TV producer</div>
+                        <div>PR or communications officer</div>
+                        <div>Multimedia designer</div>
+                        <div>Freelancer or media business owner</div>
+                    </div>
+                </div>
+
+                <div class="credits-line">Credits Attained in Communication & Media Core Units: ACU3 (AD: 60, FD: 60, TP: 45)</div>
+            </div>
+
             <div class="authentication-row">
                 <div class="seal-area">
                     <div class="seal-icon"><i class="fas fa-stamp"></i></div>
-                    <div><strong><i class="fas fa-fingerprint"></i> Digital Authenticity Seal</strong><br>Best-case hologram ID: BC-UCU-2025-0411<br><span style="font-size:0.7rem;">Blockchain timestamp: 2025-04-04 14:32 UTC</span></div>
+                    <div>
+                        <strong><i class="fas fa-fingerprint"></i> Digital Authenticity Seal</strong><br>
+                        Awarded 2025 · Official UCU Seal<br>
+                        <span style="font-size:0.7rem;">Verified: 04 APR 2025 · School of Industrial Art and Design</span>
+                    </div>
                 </div>
                 <div class="signature-line">
-                    <div><i class="fas fa-signature"></i> <span style="font-style:italic;">Dr. Grace K. Mukiibi</span></div>
-                    <div>Registrar, Academic Affairs</div>
+                    <div><i class="fas fa-signature"></i> <span style="font-style:italic;">Frederick Katete</span> — Dean, School of Industrial Art & Design</div>
+                    <div><i class="fas fa-signature"></i> <span style="font-style:italic;">A. Mukasa Ofyo</span> — Head of Department, Industrial Art Design</div>
                     <div><i class="fas fa-qrcode"></i> QR verified · <i class="fas fa-lock"></i> TLS secured</div>
                 </div>
             </div>
 
             <div class="footer-note">
-                <span><i class="fas fa-check-double"></i> This is an authentic certificate issued by <a href="https://ucu.ac.ug/" target="_blank" style="color:#6b8aa8; text-decoration:none;">Uganda Christian University</a>.</span>
+                <span><i class="fas fa-check-double"></i> This is an authentic certificate issued by <a href="https://ucu.ac.ug/" target="_blank">Uganda Christian University</a>.</span>
                 <span><i class="fas fa-certificate"></i> Best-case authentic verification · serial embedded</span>
                 <span><i class="fas fa-print"></i> Verification code: UCU-IFAD-0425</span>
             </div>
             <div style="margin-top: 1rem; text-align: center;">
-                <span style="background:#eef3f9; border-radius:60px; padding:0.4rem 1.2rem; font-size:0.75rem;"><i class="fas fa-ribbon"></i> Best-case authentic certificate — verified by Uganda Christian University e-Registry</span>
+                <span style="background:#eef3f9; border-radius:60px; padding:0.4rem 1.2rem; font-size:0.75rem;"><i class="fas fa-ribbon"></i> A Centre of Excellence in the Heart of Africa — verified by Uganda Christian University e-Registry</span>
             </div>
         </div>
     </div>
@@ -201,18 +323,28 @@
 <!-- Lightbox Modal -->
 <div id="lightbox" class="lightbox" onclick="closeLightbox()">
     <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
-    <img id="lightboxImg" src="" alt="Enlarged portrait">
+    <img id="lightboxImg" src="" alt="Enlarged image">
 </div>
 
 <script>
     const portraitImg = document.getElementById('graduatePortrait');
+    const badgeImg = document.getElementById('badgeClicker');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
 
+    function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('active');
+    }
+
     document.getElementById('portraitClicker').addEventListener('click', function(e) {
         e.stopPropagation();
-        lightboxImg.src = portraitImg.src;
-        lightbox.classList.add('active');
+        openLightbox(portraitImg.src);
+    });
+
+    badgeImg.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openLightbox(badgeImg.src);
     });
 
     function closeLightbox() {
