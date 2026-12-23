@@ -9,7 +9,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: linear-gradient(145deg, #e9f0f5, #dce5ec);
+            background: linear-gradient(145deg, #fceef5, #e6edfa);
             font-family: 'Inter', sans-serif;
             padding: 2rem 1.5rem;
             display: flex;
@@ -19,27 +19,27 @@
         }
         .verification-container { max-width: 1100px; width: 100%; margin: 0 auto; }
         .top-badge-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 1rem; }
-        .best-case-badge { background: #0b2b40; padding: 0.5rem 1.4rem; border-radius: 60px; color: #f5c542; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .best-case-badge { background: #0b1f66; padding: 0.5rem 1.4rem; border-radius: 60px; color: #ff69b4; font-weight: 600; display: flex; align-items: center; gap: 8px; }
         .ucu-verification-tag { 
             background: white; 
             padding: 0.4rem 1.2rem; 
             border-radius: 40px; 
             font-size: 0.85rem; 
-            color: #1e466e; 
-            border: 1px solid #cddfe7;
+            color: #0b1f66; 
+            border: 1px solid #ff69b4;
             cursor: pointer;
             transition: background 0.2s;
         }
-        .ucu-verification-tag:hover { background: #f0f5f9; }
-        .certificate-card { background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25); overflow: hidden; transition: transform 0.2s; }
+        .ucu-verification-tag:hover { background: #fff0f7; }
+        .certificate-card { background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(11,31,102,0.35); overflow: hidden; transition: transform 0.2s; }
         .certificate-card:hover { transform: translateY(-3px); }
-        .card-header { background: #0a2f44; padding: 1.5rem 2rem; color: white; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-bottom: 4px solid #e7b42c; }
+        .card-header { background: #0b1f66; padding: 1.5rem 2rem; color: white; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-bottom: 4px solid #ff2a85; }
         .uni-info { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .uni-icon { width: 60px; height: 60px; background: #f7d44a20; border-radius: 100px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #f7d44a; }
+        .uni-icon { width: 60px; height: 60px; background: #ff2a8520; border-radius: 100px; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #ff69b4; }
         .uni-text { cursor: pointer; }
         .uni-text h1 { font-size: 1.7rem; font-weight: 700; }
         .uni-text p { font-size: 0.85rem; opacity: 0.85; }
-        .uni-motto { font-size: 0.78rem; color: #f5c542; font-style: italic; margin-top: 2px; }
+        .uni-motto { font-size: 0.78rem; color: #ff69b4; font-style: italic; margin-top: 2px; }
         .uni-badge { 
             height: 60px; 
             width: auto; 
@@ -54,38 +54,38 @@
             transform: scale(1.05); 
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
-        .stamp-badge { background: #1e6b3b; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+        .stamp-badge { background: #ff2a85; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; color: white; }
         .certificate-body { padding: 2rem; }
-        .verification-title { text-align: center; margin-bottom: 2rem; border-bottom: 2px dashed #cbdde6; padding-bottom: 1rem; }
-        .verification-title h2 { font-size: 1.6rem; background: linear-gradient(135deg, #0a2f44, #1b4e6e); background-clip: text; -webkit-background-clip: text; color: transparent; }
-        .verification-title p { font-size: 0.85rem; color: #4f7a9b; margin-top: 4px; }
-        .school-tag { display: inline-block; background: #0a2f44; color: white; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 1rem; border-radius: 40px; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
-        .portrait-section { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; background: #fafcff; border-radius: 1.5rem; padding: 1.2rem 1.8rem; margin-bottom: 2rem; border: 1px solid #e6f0f6; }
-        .portrait-frame { width: 110px; height: 110px; border-radius: 50%; background: #eef2f7; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 3px solid #e7b42c; box-shadow: 0 8px 18px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s; }
+        .verification-title { text-align: center; margin-bottom: 2rem; border-bottom: 2px dashed #ff69b4; padding-bottom: 1rem; }
+        .verification-title h2 { font-size: 1.6rem; background: linear-gradient(135deg, #0b1f66, #ff2a85); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .verification-title p { font-size: 0.85rem; color: #4a5b8c; margin-top: 4px; }
+        .school-tag { display: inline-block; background: #0b1f66; color: white; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 1rem; border-radius: 40px; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+        .portrait-section { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; background: #fdf7fb; border-radius: 1.5rem; padding: 1.2rem 1.8rem; margin-bottom: 2rem; border: 1px solid #f3d9e8; }
+        .portrait-frame { width: 110px; height: 110px; border-radius: 50%; background: #eef2f7; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 3px solid #ff2a85; box-shadow: 0 8px 18px rgba(11,31,102,0.15); cursor: pointer; transition: transform 0.2s; }
         .portrait-frame:hover { transform: scale(1.02); }
         .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
         .portrait-name-block { flex: 1; }
-        .full-name-highlight { font-size: 2rem; font-weight: 800; color: #0a2f44; letter-spacing: -0.5px; }
-        .student-flag { color: #2c5a7a; font-size: 0.9rem; margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .details-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.8rem; background: #fefefe; padding: 1.8rem; border-radius: 1.5rem; margin-bottom: 2rem; border: 1px solid #eaf0f5; }
-        .detail-item { border-left: 3px solid #e7b42c; padding-left: 1rem; }
-        .detail-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: #4f7a9b; letter-spacing: 1px; }
-        .detail-value { font-size: 1.35rem; font-weight: 700; color: #0a2f44; word-break: break-word; }
-        .detail-sub { font-size: 0.8rem; color: #4f7a9b; margin-top: 4px; font-weight: 500; }
-        .serial-number { background: #f1f6fa; padding: 0.2rem 0.5rem; border-radius: 12px; display: inline-block; font-size: 1.2rem; font-family: monospace; }
-        .competencies-box { background: #fafcff; border-radius: 1.2rem; padding: 1.2rem 1.5rem; margin-bottom: 2rem; border: 1px solid #e2edf5; }
-        .competencies-box h3 { font-size: 0.8rem; text-transform: uppercase; color: #b8332a; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.8rem; text-align: center; }
+        .full-name-highlight { font-size: 2rem; font-weight: 800; color: #0b1f66; letter-spacing: -0.5px; }
+        .student-flag { color: #4a5b8c; font-size: 0.9rem; margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .details-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.8rem; background: #fefefe; padding: 1.8rem; border-radius: 1.5rem; margin-bottom: 2rem; border: 1px solid #f3d9e8; }
+        .detail-item { border-left: 3px solid #ff2a85; padding-left: 1rem; }
+        .detail-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: #ff2a85; letter-spacing: 1px; }
+        .detail-value { font-size: 1.35rem; font-weight: 700; color: #0b1f66; word-break: break-word; }
+        .detail-sub { font-size: 0.8rem; color: #4a5b8c; margin-top: 4px; font-weight: 500; }
+        .serial-number { background: #fdf0f7; padding: 0.2rem 0.5rem; border-radius: 12px; display: inline-block; font-size: 1.2rem; font-family: monospace; color: #0b1f66; }
+        .competencies-box { background: #fdf7fb; border-radius: 1.2rem; padding: 1.2rem 1.5rem; margin-bottom: 2rem; border: 1px solid #f3d9e8; }
+        .competencies-box h3 { font-size: 0.8rem; text-transform: uppercase; color: #ff2a85; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.8rem; text-align: center; }
         .competency-category { margin-bottom: 1rem; }
-        .competency-category h4 { font-size: 0.78rem; text-transform: uppercase; color: #0a2f44; font-weight: 700; margin-bottom: 0.4rem; border-left: 3px solid #e7b42c; padding-left: 0.6rem; }
-        .competencies-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem 1.5rem; font-size: 0.8rem; color: #0a2f44; font-weight: 500; }
-        .competencies-grid div::before { content: "▸ "; color: #b8332a; font-weight: 700; }
-        .credits-line { text-align: center; font-size: 0.78rem; color: #2c5a7a; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid #dce7f0; font-weight: 600; }
-        .authentication-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; background: #f8fbfe; border-radius: 1.2rem; padding: 1rem 1.5rem; border: 1px solid #e2edf5; }
+        .competency-category h4 { font-size: 0.78rem; text-transform: uppercase; color: #0b1f66; font-weight: 700; margin-bottom: 0.4rem; border-left: 3px solid #ff2a85; padding-left: 0.6rem; }
+        .competencies-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem 1.5rem; font-size: 0.8rem; color: #0b1f66; font-weight: 500; }
+        .competencies-grid div::before { content: "▸ "; color: #ff2a85; font-weight: 700; }
+        .credits-line { text-align: center; font-size: 0.78rem; color: #4a5b8c; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid #f3d9e8; font-weight: 600; }
+        .authentication-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; background: #fdf7fb; border-radius: 1.2rem; padding: 1rem 1.5rem; border: 1px solid #f3d9e8; }
         .seal-area { display: flex; align-items: center; gap: 16px; }
-        .seal-icon { width: 50px; height: 50px; background: #eef2f7; border-radius: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #c48b1f; border: 1px dashed #e7b42c; }
-        .signature-line { text-align: right; border-top: 1px solid #cbdde6; padding-top: 8px; }
-        .footer-note { margin-top: 1.5rem; text-align: center; font-size: 0.7rem; color: #6b8aa8; border-top: 1px solid #e2edf5; padding-top: 1rem; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .footer-note span a { color: #6b8aa8; text-decoration: none; }
+        .seal-icon { width: 50px; height: 50px; background: #fff0f7; border-radius: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #ff2a85; border: 1px dashed #ff2a85; }
+        .signature-line { text-align: right; border-top: 1px solid #f3d9e8; padding-top: 8px; }
+        .footer-note { margin-top: 1.5rem; text-align: center; font-size: 0.7rem; color: #4a5b8c; border-top: 1px solid #f3d9e8; padding-top: 1rem; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-note span a { color: #0b1f66; text-decoration: none; font-weight: 600; }
         .footer-note span a:hover { text-decoration: underline; }
         
         /* Lightbox modal */
@@ -96,7 +96,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.9);
+            background: rgba(11,31,102,0.95);
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -107,7 +107,7 @@
             max-width: 90%;
             max-height: 90%;
             border-radius: 12px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            box-shadow: 0 0 30px rgba(255,42,133,0.5);
             cursor: default;
         }
         .close-lightbox {
@@ -120,7 +120,7 @@
             cursor: pointer;
             transition: 0.2s;
         }
-        .close-lightbox:hover { color: #e7b42c; }
+        .close-lightbox:hover { color: #ff69b4; }
         
         .clickable-ucu {
             cursor: pointer;
@@ -184,7 +184,7 @@
             <div class="details-grid">
                 <div class="detail-item">
                     <span class="detail-label"><i class="fas fa-book-open"></i> PROGRAMME / COURSE</span>
-                    <span class="detail-value">Diploma or certificate in Film and Video Production, Mass Communication, or Multimedia</span>
+                    <span class="detail-value">DIPLOMA IN JOURNALISM AND MULTIMEDIA PRODUCTION</span>
                     <div class="detail-sub">Journalism and Communication programs</div>
                 </div>
                 <div class="detail-item">
@@ -313,11 +313,11 @@
                 <span><i class="fas fa-print"></i> Verification code: UCU-IFAD-0425</span>
             </div>
             <div style="margin-top: 1rem; text-align: center;">
-                <span style="background:#eef3f9; border-radius:60px; padding:0.4rem 1.2rem; font-size:0.75rem;"><i class="fas fa-ribbon"></i> A Centre of Excellence in the Heart of Africa — verified by Uganda Christian University e-Registry</span>
+                <span style="background:#fdf0f7; border-radius:60px; padding:0.4rem 1.2rem; font-size:0.75rem; color:#0b1f66;"><i class="fas fa-ribbon"></i> A Centre of Excellence in the Heart of Africa — verified by Uganda Christian University e-Registry</span>
             </div>
         </div>
     </div>
-    <div style="margin-top: 1rem; text-align: center; font-size:0.7rem; color:#2e627f;">Official Verification Portal · Uganda Christian University (UCU) | Document ID: UCU/VR/2025/IFAD-001</div>
+    <div style="margin-top: 1rem; text-align: center; font-size:0.7rem; color:#0b1f66;">Official Verification Portal · Uganda Christian University (UCU) | Document ID: UCU/VR/2025/IFAD-001</div>
 </div>
 
 <!-- Lightbox Modal -->
